@@ -23,6 +23,7 @@ class Inbox extends StatefulWidget {
   final Widget Function(InboxNotification notification)? renderAvatar;
   final Widget Function(InboxNotification notification)? renderSubject;
   final Widget Function(InboxNotification notification)? renderBody;
+  final Widget Function(TabController controller)? renderTabs;
 
   final Function(InboxNotification notification)? onNotificationTap;
   final Function(InboxNotification notification)? onPrimaryActionTap;
@@ -43,6 +44,7 @@ class Inbox extends StatefulWidget {
     this.renderAvatar,
     this.renderSubject,
     this.renderBody,
+    this.renderTabs,
     this.onNotificationTap,
     this.onPrimaryActionTap,
     this.onSecondaryActionTap,
@@ -97,6 +99,7 @@ class _InboxState extends State<Inbox> {
           renderAvatar: widget.renderAvatar,
           renderSubject: widget.renderSubject,
           renderBody: widget.renderBody,
+          renderTabs: widget.renderTabs,
           onNotificationTap: widget.onNotificationTap,
           onPrimaryActionTap: widget.onPrimaryActionTap,
           onSecondaryActionTap: widget.onSecondaryActionTap,

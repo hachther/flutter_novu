@@ -52,6 +52,10 @@ class HeadlessService {
     this.context
   }) {
     var api = BaseApi(backendUrl);
+
+    _client = Dio();
+    _client.options.baseUrl = '$backendUrl/v1/inbox/';
+
     api.request(method: ApiMethod.POST, endpoint: 'inbox/session', data: {
       'applicationIdentifier': applicationIdentifier,
       if (subscriber != null)
@@ -68,8 +72,6 @@ class HeadlessService {
       initializeSocket(value['token']);
       _token = value['token'];
 
-      _client = Dio();
-      _client.options.baseUrl = '$backendUrl/v1/inbox/';
       if (_token != null) {
         _client.options.headers['Authorization'] = 'Bearer $_token';
       }
