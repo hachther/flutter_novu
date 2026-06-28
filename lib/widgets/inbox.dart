@@ -12,6 +12,7 @@ class Inbox extends StatefulWidget {
   final String socketUrl;
   final String applicationIdentifier;
   final String? subscriberId;
+  final String? subscriberHash;
   final Widget? icon;
   final List<InboxTab> tabs;
   final Map<String, ContextValue>? context;
@@ -32,6 +33,7 @@ class Inbox extends StatefulWidget {
     this.socketUrl = 'https://eu.ws.novu.co',
     required this.applicationIdentifier,
     this.subscriberId,
+    this.subscriberHash,
     this.icon,
     this.tabs = const [],
     this.context,
@@ -65,6 +67,7 @@ class _InboxState extends State<Inbox> {
       socketUrl: widget.socketUrl,
       applicationIdentifier: widget.applicationIdentifier,
       subscriberId: widget.subscriberId,
+      subscriberHash: widget.subscriberHash,
       subscriber: widget.subscriber,
       onUnreadChanged: (count) {
         setState(() {

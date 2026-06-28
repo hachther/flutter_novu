@@ -54,10 +54,12 @@ class HeadlessService {
     var api = BaseApi(backendUrl);
     api.request(method: ApiMethod.POST, endpoint: 'inbox/session', data: {
       'applicationIdentifier': applicationIdentifier,
-      if (subscriberId != null)
-        'subscriberId': subscriberId,
       if (subscriber != null)
-        'subscriber': subscriber!.toJson(),
+        'subscriber': subscriber!.toJson()
+      else if (subscriberId != null)
+        'subscriber': {'subscriberId': subscriberId},
+      if (subscriberHash != null)
+        'subscriberHash': subscriberHash,
       if (context != null)
         'context': context!.entries.map((entry) => MapEntry<String, Map<String, dynamic>>(entry.key, entry.value.toJson()))
     }).then((response) {
